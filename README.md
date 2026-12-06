@@ -2,6 +2,22 @@
 
 An AI-powered digital scam detection and plain-language threat guidance platform built with React, Vite, Tailwind CSS, Node.js, Express, and server-side Gemini API integration.
 
+## Problem Statement
+
+**The Challenge:**
+Everyday internet users are targeted daily by increasingly convincing digital scams—ranging from urgent SMS/WhatsApp phishing and spoofed brand emails to fake promotional offers and lookalike URLs. Attackers exploit psychological triggers like fear, urgency, and reward before victims have time to verify authenticity.
+
+**The Gap:**
+1. **Opaque Filtering:** Traditional spam filters either silently block threats or show generic warnings without explaining *why* a message or link is dangerous—leaving users unable to recognize similar tactics next time.
+2. **Unsafe Verification:** Checking a suspicious link manually forces users to open potentially malicious pages, risking credential theft, device compromise, or tracking.
+3. **Lack of Actionable Guidance:** Even when users suspect a scam, they rarely get clear, step-by-step instructions on what to do next or how to protect compromised details.
+
+**Our Solution:**
+**SCAMSHIELD AI** acts as an instant, zero-visit digital safety advisor. Users can paste suspicious messages, URLs, emails, or promotional offers to receive:
+- **Safe Static & AI Inspection:** Analyzes lexical patterns, impersonation cues, and social-engineering tactics without ever opening or fetching external links.
+- **Plain-Language Risk Breakdown:** Explains exact warning indicators clearly so non-technical users understand the threat.
+- **Actionable Next Steps:** Delivers practical safety guidance tailored to the scam type without ever requesting sensitive credentials or OTPs.
+
 ## Purpose
 
 SCAMSHIELD AI helps users assess suspicious digital content without visiting dangerous links or exposing sensitive credentials:
@@ -33,49 +49,3 @@ SCAMSHIELD-AI/
 │       └── tests/
 ├── .env.example
 └── README.md
-```
-
-## Security Principles
-
-- API keys live strictly in backend environment variables (`backend/.env`).
-- Suspicious URLs are **never** fetched or visited automatically by client or server.
-- Risk scores represent detected warning indicators, **not** statistical fraud probability.
-- Absence of detected warnings never implies a website or message is guaranteed safe.
-- Users are never asked for real OTPs, passwords, or banking credentials.
-
-## Setup & Running (Development)
-
-1. Install dependencies:
-   ```bash
-   npm --prefix frontend install
-   npm --prefix backend install
-   ```
-
-2. Configure backend environment (required for live Gemini AI scans):
-   ```bash
-   cp backend/.env.example backend/.env
-   ```
-   Edit `backend/.env` and set `GEMINI_API_KEY` (and keep `PORT=5001`).
-
-3. Start the backend server (`http://localhost:5001`):
-   ```bash
-   npm run dev:backend
-   ```
-
-4. Start the frontend dev server (`http://localhost:5173`):
-   ```bash
-   npm run dev:frontend
-   ```
-
-5. Run backend automated tests:
-   ```bash
-   npm run test:backend
-   ```
-
-## API Endpoints
-
-- `GET /api/health` — Backend health, Phase 2 status, and `aiConfigured` flag
-- `POST /api/analyze/message` — SMS, WhatsApp, Telegram, and DM analysis
-- `POST /api/analyze/url` — Static URL lexical + AI risk explanation (never visits the URL)
-- `POST /api/analyze/email` — Email spoofing, BEC, and phishing analysis
-- `POST /api/analyze/offer` — Fake promotion, giveaway, and advance-fee detection
