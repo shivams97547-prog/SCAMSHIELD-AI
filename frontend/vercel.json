@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://scamshield-ai-backend-ghic.onrender.com/api/$1"
+    }
+  ]
+}
