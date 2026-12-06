@@ -29,7 +29,7 @@ export const config = {
   nodeEnv: process.env.NODE_ENV || 'development',
   corsOrigins: parseCorsOrigins(process.env.CORS_ORIGIN),
   geminiApiKey: process.env.GEMINI_API_KEY || '',
-  geminiModel: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+  geminiModel: process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite',
   maxInputLength: toInt(process.env.MAX_INPUT_LENGTH, 10000),
   maxUrlLength: toInt(process.env.MAX_URL_LENGTH, 2048),
   rateLimitWindowMs: toInt(process.env.RATE_LIMIT_WINDOW_MS, 15 * 60 * 1000),
